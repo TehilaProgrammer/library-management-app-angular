@@ -1,0 +1,19 @@
+<div class="container">
+    <div class="card">
+      <h2>{{ isLibrarian ? 'All Orders' : 'My Orders' }}</h2>
+      
+      <div *ngIf="orders.length === 0" class="text-center mt-3">
+        <p>No orders found.</p>
+      </div>
+      
+      <div *ngFor="let order of orders" class="card mb-3">
+        <div>
+           <p>{{order.dateTime}}</p>
+           <p>{{order.status==1?"Waiting_for_Librarian":order.status==2?"For_Collection":order.status==3?"Waiting_for_Customer":"At_Customer"}}</p>
+           <div *ngIf="isLibrarian">
+             <button >to pick up</button>
+           </div>
+        </div>
+     </div>
+    </div>
+  </div>

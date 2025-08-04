@@ -1,0 +1,70 @@
+<div class="container">
+  <div class="auth-container">
+    <div class="card auth-card">
+      <h2 class="text-center">Sign Up</h2>
+
+      <div *ngIf="error" class="alert alert-error">
+        {{ error }}
+      </div>
+
+      <form (ngSubmit)="onSubmit()" [formGroup]="sign_up">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" class="form-control" formControlName="fullName">
+          <div
+            *ngIf="sign_up.get('fullName')?.invalid && (sign_up.get('fullName')?.dirty || sign_up.get('fullName')?.touched)"
+            class="error-message">
+            <div *ngIf="sign_up.get('fullName')?.errors?.['required']">Full name is required.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" class="form-control" formControlName="email">
+          <div *ngIf="sign_up.get('email')?.invalid && (sign_up.get('email')?.dirty || sign_up.get('email')?.touched)"
+            class="error-message">
+            <div *ngIf="sign_up.get('email')?.errors?.['required']">Email is required.</div>
+            <div *ngIf="sign_up.get('email')?.errors?.['email']">Please enter a valid email.</div>
+          </div>
+        </div> 
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-control" formControlName="password">
+            <div
+              *ngIf="sign_up.get('password')?.invalid && (sign_up.get('password')?.dirty || sign_up.get('password')?.touched)"
+              class="error-message">
+              <div *ngIf="sign_up.get('password')?.errors?.['required']">Password is required.</div>
+              <div *ngIf="sign_up.get('password')?.errors?.['minlength']">Password must be at least 8 characters.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="userType">User Type</label>
+            <select id="userType" name="userType" class="form-control" formControlName="userType">
+              <option [value]="1">Regular subscription</option>
+              <option [value]="2">Student subscription</option>
+              <option [value]="3">Parent subscription</option>
+            </select>
+            <div *ngIf="sign_up.get('userType')?.invalid && (sign_up.get('userType')?.dirty || sign_up.get('userType')?.touched)" class="error-message">
+              <div *ngIf="sign_up.get('userType')?.errors?.['required']">User type is required.</div>
+            </div>
+          </div>
+          <div *ngIf="sign_up.get('userType')?.value == 3" class="form-group">
+            <label for="numOfChildren">Number of Children</label>
+            <input type="number" id="numOfChildren" name="numOfChildren" class="form-control" formControlName="numOfChildren" >
+          </div>
+
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary btn-block" [disabled]="sign_up.invalid || loading">
+              {{ loading ? 'Registering...' : 'Register' }}
+            </button>
+          </div>
+      </form>
+
+      <div class="auth-footer">
+        <p>Already have an account? <a routerLink="/login">Login</a></p>
+      </div>
+    </div>
+  </div>
+</div>

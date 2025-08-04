@@ -1,0 +1,50 @@
+<div class="container">
+  <div class="card">
+    <h2>{{ isLibrarian ? 'All Orders' : 'My Orders' }}</h2>
+    <div *ngIf="isLibrarian">
+      <div class="card" *ngFor="let status of statusTitles">
+        <h2>{{ status.title }}</h2>
+        <div *ngIf="status.orders.length > 0" class="order">
+          <div *ngFor="let order of status.orders" class="order-details">
+            <div class="card">
+              <p>{{ order.dateTime | date: 'medium' }}</p>
+              <h4>Books:</h4>
+              <ul class="book-item">
+                <li *ngFor="let book of order.books">{{ book.name }}</li>
+              </ul>
+              <div *ngIf="isLibrarian && order.status === 1">
+                <button (click)="pickUpOrder(order)">To Pick Up</button>
+              </div>
+              <div *ngIf="isLibrarian && order.status === 3">
+                <button (click)="collectedByCustomer(order)">Collected by Customer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="status.orders.length==0">
+          <p>no order match this status</p>
+        </div>
+      </div>
+      <app-pick-up-order *ngIf="isPickUp" [order]="orderToPickUp" [isPickUp]="isPickUp"
+        (isPickUpChanged)="onIsPickUpChanged($event)" (orderUpdated)="onOrderUpdated()"></app-pick-up-order>
+    </div>
+    <div *ngIf="!isLibrarian">
+      <div *ngFor="let order of orders"  class="card mb-3">
+        <div *ngIf="order.status!=5">
+          <p>{{order.client?.fullName}}</p>
+          <p>{{order.dateTime}}</p>
+          <h4>status:</h4>
+          <p class="book-item">
+            {{order.status==1?"Waiting_for_Librarian":order.status==2?"For_Collection":order.status==3?"Waiting_for_Customer":"At_Customer"}}
+          </p>
+          <h4>books:</h4>
+          <ul>
+            <div *ngFor="let book of order.books" class="book-item">
+              <li>{{book.name}}</li>
+            </div>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<div class="hero">
+    <button *ngIf="!currentUser" class="login-btn" (click)="login()">login</button>
+    <div class="hero-content">
+        <h1>ספרייה דיגיטלית</h1>
+        <p>הדרך החכמה והיעילה לניהול אוסף הספרים שלך</p>
+    </div>
+</div>
+
+<div class="container">
+    <section class="about-section">
+        <h2>גלה דרך חדשה לנהל את הספרייה שלך</h2>
+        <p>
+            ברוכים הבאים לספרייה הדיגיטלית - המקום שבו ניהול אוסף הספרים שלך הופך לחוויה פשוטה ומהנה.
+            אנחנו מציעים פלטפורמה חכמה שעוזרת לך לארגן, לעקוב ולנהל את כל הספרים שלך במקום אחד.
+            עם הכלים המתקדמים שלנו, תוכל לקטלג את הספרים בקלות, לעקוב אחר התקדמות הקריאה שלך,
+            ולגלות המלצות מותאמות אישית לספרים חדשים שיעניינו אותך.
+        </p>
+    </section>
+
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <h2 class="section-title">מה הקוראים שלנו אומרים</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" *ngFor="let testimonial of testimonials">
+                    <p class="testimonial-text">"{{ testimonial.text }}"</p>
+                    <p class="testimonial-author">{{ testimonial.author }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,51 @@
+<div class="popup">
+    <div class="popup-content">
+        <div>
+
+            <div *ngIf="!loading">
+                <p>Loading...</p>
+            </div>
+
+            <div *ngIf="loading && noBooks">
+                <p>No book in this order</p>
+            </div>
+
+            <div *ngIf="loading">
+                <div *ngFor="let book of books" class="book-item">
+                    <li>{{ book.name }}</li>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="gridMatrix">
+                <div class="grid" *ngIf="loading">
+                    <div *ngFor="let row of matrix" class="row">
+                        <div *ngFor="let Cell of row" class="cell" [ngClass]="getNodeClass(Cell)">
+                            {{ getProcessedValue(Cell) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="collect" *ngIf="loading" (click)="updateStatus()">Collected</button>
+</div>
+<!-- <div class="popup">
+    <div class="popup-content">
+        <div *ngIf="loading">
+            <div *ngFor="let book of books" class="book-item">
+                <li>{{book.name}}</li>
+            </div>
+        </div>
+        <div>
+            <div *ngIf="!loading">
+                <p>loading...</p>
+            </div>
+            <div *ngIf="noBooks">
+               <p>no book in this order</p>
+            </div>
+        </div>
+    </div>
+    <button (click)="updateStatus()">collected</button>
+</div> -->

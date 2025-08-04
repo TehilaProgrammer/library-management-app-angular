@@ -1,0 +1,50 @@
+<div class="container">
+  <div class="card">
+    <h2>Library Catalog</h2>
+
+    <div class="form-group">
+      <input type="text" class="form-control" placeholder="Search by title or author..." [(ngModel)]="searchTerm"
+        (input)="filterBooks()">
+    </div>
+
+    <div class="mb-3">
+      <button class="btn btn-primary" [disabled]="selectedBooks.length === 0" (click)="placeOrder()">
+        Place Order ({{ selectedBooks.length }} books selected) from {{remainingBook||0}}
+      </button>
+    </div>
+
+    <div *ngIf="orderSuccess" class="alert alert-success">
+      Order placed successfully! You can view it in the Orders section.
+    </div>
+
+    <div class="grid">
+      <div dir="rtl" *ngFor="let book of filteredBooks">
+        <div class="book-card">
+          <div class="checkbox-container">
+            <input type="checkbox" [disabled]="remainingBook===0||book.status" (change)="toggleBookSelection(book)"
+              [checked]="isBookSelected(book)">
+          </div>
+
+          <div class="book-image">
+            <img *ngIf="book.fileImage" [src]="book.fileImage" alt="{{ book.name }}">
+          </div>
+
+          <h3>{{ book.name }}</h3>
+          <p><strong>Author:</strong> {{ book.author }}</p>
+          <p><strong>Status:</strong>
+            <span [ngClass]="!book?.status ? 'text-success' : 'text-danger'">
+              {{ !book.status ? 'Available' : 'Checked Out' }}
+            </span>
+          </p>
+          <p>{{ book.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="filteredBooks.length == 0" class="text-center mt-3">
+      <p>No books found matching your search criteria.</p>
+    </div>
+  </div>
+</div>
+
+

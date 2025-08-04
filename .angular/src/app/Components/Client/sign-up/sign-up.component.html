@@ -1,0 +1,105 @@
+<div class="container">
+    <div class="auth-container">
+      <div class="card auth-card">
+        <h2 class="text-center">Sign Up</h2>
+        
+        <div *ngIf="error" class="alert alert-error">
+          {{ error }}
+        </div>
+        
+        <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input 
+              type="text" 
+              id="fullName" 
+              name="fullName" 
+              class="form-control" 
+              [(ngModel)]="sign_up.fullName" 
+              required
+              [ngModelOptions]="{ updateOn: 'blur' }"
+              #fullName="ngModel"
+            >
+            <div *ngIf="fullName.invalid && (fullName.dirty || fullName.touched)" class="error-message">
+              <div *ngIf="fullName.errors?.['required']">Full name is required.</div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              class="form-control" 
+              [(ngModel)]="sign_up.email" 
+              required 
+              [ngModelOptions]="{ updateOn: 'blur' }"
+              email
+              #email="ngModel"
+            >
+            <div *ngIf="email.invalid && (email.dirty || email.touched)" class="error-message">
+              <div *ngIf="email.errors?.['required']">Email is required.</div>
+              <div *ngIf="email.errors?.['email']">Please enter a valid email.</div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input 
+              type="password" 
+              id="password" 
+              name="password" 
+              class="form-control"
+              [ngModelOptions]="{ updateOn: 'blur' }" 
+              [(ngModel)]="sign_up.password" 
+              required
+              minlength="6"
+              #password="ngModel"
+            >
+            <div *ngIf="password.invalid && (password.dirty || password.touched)" class="error-message">
+              <div *ngIf="password.errors?.['required']">Password is required.</div>
+              <div *ngIf="password.errors?.['minlength']">Password must be at least 6 characters.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="userType">User Type</label>
+            <select id="userType" name="userType" class="form-control" [ngModel]="sign_up.userType" (ngModelChange)="updateUserType($event)" required #userType="ngModel">
+              <option [value]="1">Regular subscription</option>
+              <option [value]="2">Student subscription</option>
+              <option [value]="3">Parent subscription</option>
+            </select>
+            <div *ngIf="userType.invalid && (userType.dirty || userType.touched)" class="error-message">
+              <div *ngIf="userType.errors?.['required']">User type is required.</div>
+            </div>
+          </div>
+          
+          <div *ngIf="sign_up.userType === 3" class="form-group">
+            <label for="numOfChildren">Number of Children</label>
+            <input 
+              type="number" 
+              id="numOfChildren" 
+              name="numOfChildren" 
+              class="form-control" 
+              [(ngModel)]="sign_up.numOfChildren"
+              #numOfChildren="ngModel">
+          </div>
+          
+          <div class="form-group">
+            <button 
+              type="submit" 
+              class="btn btn-primary btn-block" 
+              [disabled]="registerForm.invalid || loading"
+            >
+              {{ loading ? 'Registering...' : 'Register' }}
+            </button>
+          </div>
+        </form>
+        
+        <div class="auth-footer">
+          <p>Already have an account? <a routerLink="/login">Login</a></p>
+        </div>
+      </div>
+    </div>
+  </div>

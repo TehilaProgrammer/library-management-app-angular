@@ -1,0 +1,34 @@
+<div class="container">
+
+    <div class="modal-overlay">
+        <div class="modal-content" *ngIf="!isSend">
+            <form (ngSubmit)="submitEmail()">
+                <h2>email client</h2>
+                <div>
+                    <input type="email" [(ngModel)]="email" name="email" required>
+                </div>
+                <button type="submit">Send Email</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="grid" *ngIf="isSend">
+        <div dir="rtl" *ngFor="let book of books">
+            <div class="card" style="padding: 15px; position: relative;">
+                <div style="position: absolute;  ">
+                    <input type="checkbox" (change)="toggleBookSelection(book)" [checked]="isBookSelected(book)">
+                </div>
+                <h3>{{ book.name }}</h3>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="isSend">
+        <button class="returnB" (click)="placeOrder()">return</button>
+    </div>
+
+    <div *ngIf="isSend&&books.length == 0" class="text-center mt-3">
+        <p>No books found matching your search criteria.</p>
+    </div>
+    <app-pick-up-order *ngIf="isPickUp" [order]="order" [isPickUp]="isPickUp" [isReturn]="isReturn"
+        (isPickUpChanged)="onIsPickUpChanged($event)" (orderUpdated)="onOrderUpdated()"></app-pick-up-order>
+</div>

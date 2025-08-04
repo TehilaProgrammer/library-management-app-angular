@@ -1,0 +1,17 @@
+.book-item {
+    padding-left: 30px;
+}
+
+.container{
+    margin-top: 12vh;
+}
+
+button {
+    background-color: #49bed5;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+}

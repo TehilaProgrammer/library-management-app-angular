@@ -1,0 +1,191 @@
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50vw;
+  max-width: 50vw;
+  height: 80vh;
+  background-color: rgba(73, 190, 213, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  overflow: auto;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.popup-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 100%;
+  overflow-y: auto;
+}
+
+.popup button {
+  background-color: #49bed5;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 20px;
+  width: 100%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.popup button:hover {
+  background-color: #37a7c9;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 2px;
+  width: 100%;
+}
+
+.cell {
+  height: 40px;
+  border: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  background-color: #f9f9f9;
+}
+
+.red-bg {
+  background-color: red;
+  color: white;
+}
+
+.green-bg {
+  background-color: green;
+  color: white;
+}
+
+.yellow-bg {
+  background-color: yellow;
+}
+
+.brown-bg {
+  background-color: saddlebrown;
+  color: white;
+}
+
+
+/* .popup {
+  position: fixed;
+  top: 1.5vh;
+  left: 25vw;
+  width: 50vw;
+  height: 110vh;
+  background-color: #49bed54e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  overflow: auto;
+  border-radius: 12px;
+}
+
+.popup-content {
+  background-color: #49bed5aa;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  width: 50%;
+  max-height: 70%;
+  overflow-y: auto;
+}
+
+.popup button {
+  background-color: #49bed5;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.popup button:hover {
+  background-color: white;
+  color: #49bed5;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.row {
+  display: flex;
+  gap: 2px;
+}
+
+.cell {
+  width: 40px;
+  height: 40px;
+  border: 1px solid black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+  grid-template-rows: repeat(8, 40px);
+  gap: 2px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(16, 40px);
+  gap: 2px;
+}
+
+.cell {
+  width: 40px;
+  height: 40px;
+  border: 1px solid black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.yellow-bg {
+  background-color: rgb(236, 236, 99);
+}
+
+.brown-bg {
+  background-color: saddlebrown;
+  color: white;
+}
+
+.empty-cell {
+  background-color: white;
+}
+
+.red-bg {
+  background-color: red !important;
+}
+
+.green-bg {
+  background-color: green !important;
+  color: white;
+}
+
+.collect{
+  margin-top: 3vh;
+  margin-left: 0vh;
+}
+ */

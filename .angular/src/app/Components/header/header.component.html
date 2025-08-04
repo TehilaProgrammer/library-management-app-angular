@@ -1,0 +1,20 @@
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <a routerLink="/">Library Management System</a>
+      </div>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a routerLink="/">Home</a></li>
+          <li *ngIf="!currentUser"><a routerLink="/login">Sign in</a></li>
+          <li *ngIf="!currentUser"><a routerLink="/signUp">Sign up</a></li>
+          <li *ngIf="currentUser" class="user-info">
+            <span>Welcome {{currentUser.fullName}}</span>
+            <button class="btn-logout" (click)="logout()">Logout</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
